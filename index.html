@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yavru ceylanım 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    overflow: hidden;
+}
+
+/* ARKA PLAN */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("senin-fotografin.jpg") center/cover no-repeat;
+    filter: brightness(0.6) blur(3px);
+}
+
+/* ORTA PANEL */
+.box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    
+    backdrop-filter: blur(10px);
+    text-align: center;
+    color: white;
+
+    box-shadow: 0 0 30px rgba(255,105,180,0.7);
+}
+
+/* BAŞLIK */
+h1 {
+    font-size: 45px;
+    color: #ff69b4;
+    text-shadow: 0 0 20px #ff69b4;
+}
+
+h2 {
+    margin: 10px 0 20px;
+}
+
+/* BUTON */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: hotpink;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: deeppink;
+}
+
+/* KALPLER */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="box">
+    <h1>💗 Başa Sar</h1>
+    <h2>Benimle Kayboldun</h2>
+
+    <button onclick="playMusic()">🎵 Başlat</button>
+</div>
+
+<audio id="music" loop>
+    <source src="sarki.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+/* KALP YAĞMURU */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 150);
+</script>
+
+</body>
+</html>
